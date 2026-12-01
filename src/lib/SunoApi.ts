@@ -326,7 +326,12 @@ class SunoApi {
       // await this.click(page, { x: 318, y: 13 });
     } catch(e) {}
 
-    const textarea = page.locator('.custom-textarea');
+    const textarea = page
+      .locator('textarea[aria-label="Song Description"]')
+      .or(page.locator('[contenteditable="true"]:has(p.lyrics-paragraph)'))
+      .locator('visible=true')
+      .first(); // Update to new Suno textbox tags - works on both simple and 'advanced' edgecase
+
     await this.click(textarea);
     await textarea.pressSequentially('Lorem ipsum', { delay: 80 });
 
@@ -412,7 +417,7 @@ class SunoApi {
       throw e;
     });
     return (new Promise((resolve, reject) => {
-      page.route('**/api/generate/v2/**', async (route: any) => {
+      page.route('**/api/generate/v2-web/**', async (route: any) => { // Update to v2-web, the API Suno web now uses (else it won't capture or abort)
         try {
           logger.info('hCaptcha token received. Closing browser');
           route.abort();
