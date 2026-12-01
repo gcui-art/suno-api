@@ -326,7 +326,7 @@ class SunoApi {
       // await this.click(page, { x: 318, y: 13 });
     } catch(e) {}
 
-    const textarea = page.locator('.custom-textarea');
+    const textarea = page.locator('textarea[aria-label="Song Description"]'); // Updated text area selector
     await this.click(textarea);
     await textarea.pressSequentially('Lorem ipsum', { delay: 80 });
 
@@ -412,7 +412,7 @@ class SunoApi {
       throw e;
     });
     return (new Promise((resolve, reject) => {
-      page.route('**/api/generate/v2/**', async (route: any) => {
+      page.route('**/api/generate/v2-web/**', async (route: any) => { // Update to capture new v2-web endpoint (v2 still exists, but the webpage uses v2-web)
         try {
           logger.info('hCaptcha token received. Closing browser');
           route.abort();
